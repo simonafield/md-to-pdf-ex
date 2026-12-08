@@ -18,8 +18,17 @@ gantt
 ```
 
 ## Usage
-Run
+
+Install the LiquidJS dependency once with `npm install`, then run:
 ```bash
-md-to-pdf --config-file ./config.js ./README.md
+./convert.sh
+```
+
+LiquidJS templates are rendered before Markdown conversion. Use the `readfile`
+filter to insert a text file literally; paths are relative to the Markdown
+file's directory and cannot escape it:
+
+```
+{{ "example.txt" | readfile }}
 ```
 
