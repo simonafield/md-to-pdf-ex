@@ -32,3 +32,7 @@ file's directory and cannot escape it:
 {{ "example.txt" | readfile }}
 ```
 
+## Links
+
+- https://pptr.dev/next/api/puppeteer.pdfoptions
+- https://www.npmjs.com/package/md-to-pdf
