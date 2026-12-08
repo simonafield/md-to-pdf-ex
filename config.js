@@ -3,7 +3,11 @@ const path = require('node:path');
 const renderer = {
     code(code, infostring) {
         if (infostring === 'mermaid') {
-            return `<pre class="mermaid">${code}</pre>`
+            const escapedCode = code
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+            return `<pre class="mermaid">${escapedCode}</pre>`
         }
         return false
     },
