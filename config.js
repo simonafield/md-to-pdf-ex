@@ -10,6 +10,7 @@ const renderer = {
 };
 
 module.exports = {
+    dest: process.env.MD_TO_PDF_DEST ? path.resolve(process.env.MD_TO_PDF_DEST) : undefined,
     marked_extensions: [{ renderer }],
     body_class: ['markdown-body'],
     stylesheet: [
