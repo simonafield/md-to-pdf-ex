@@ -19,9 +19,9 @@ gantt
 
 ## Usage
 
-Install the LiquidJS dependency once with `npm install`, then run:
+Install the dependencies once with `npm install`, then run:
 ```bash
-./convert.sh
+npm run convert
 ```
 
 LiquidJS templates are rendered before Markdown conversion. Use the `readfile`

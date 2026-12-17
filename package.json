@@ -1,6 +1,18 @@
 {
-  "private": true,
-  "dependencies": {
-    "liquidjs": "^10.21.1"
-  }
+    "name": "md-to-pdf-ex",
+    "private": true,
+    "scripts": {
+        "build": "tsc && cp -R styles dist/styles",
+        "convert": "npm run build && ./convert.sh"
+    },
+    "engines": {
+        "node": ">=26"
+    },
+    "dependencies": {
+        "liquidjs": "^10.21.1"
+    },
+    "devDependencies": {
+        "@types/node": "^26.6.12",
+        "typescript": "^7"
+    }
 }
