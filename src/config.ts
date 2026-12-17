@@ -1,5 +1,10 @@
 import path from 'node:path';
 
+import type {
+	PDFMargin,
+	PDFOptions
+} from 'puppeteer';
+
 const renderer = {
 	code(code: string, infostring: string): string | false {
 		if (infostring === 'mermaid') {
@@ -13,10 +18,24 @@ const renderer = {
 	},
 };
 
+const optsMargin: PDFMargin = {
+	top: "10mm",
+	bottom: "10mm",
+	left: "10mm",
+	right: "10mm"
+};
+
+const opts: PDFOptions = {
+	format: 'Letter',
+	margin: optsMargin,
+	printBackground: true
+};
+
 export = {
 	dest: process.env.MD_TO_PDF_DEST ? path.resolve(process.env.MD_TO_PDF_DEST) : undefined,
 	marked_extensions: [{ renderer }],
 	body_class: ['markdown-body'],
+	pdf_options: opts,
 	stylesheet: [
 		'https://cdn.jsdelivr.net/npm/github-markdown-css@5.8.1/github-markdown.min.css',
 		'https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.css',
